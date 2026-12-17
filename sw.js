@@ -10,20 +10,24 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
+    /* 0) 열려 있는 옛 화면을 이 서비스워커가 직접 점유한다(알림을 받을 수 있게) */
+    try { await self.clients.claim(); } catch (_) {}
     /* 1) 이 출처에 남은 앱 캐시 전부 삭제 */
     try {
       const keys = await caches.keys();
       await Promise.all(keys.map((k) => (k.indexOf('ml-') === 0 || k.indexOf('market') === 0
         ? caches.delete(k) : Promise.resolve(false))));
     } catch (_) {}
-    /* 2) 열려 있는 화면을 새 주소로(검색어·해시 유지) */
+    /* 2) 열려 있는 화면을 새 주소로 — WindowClient.navigate()는 같은 출처만 가능해서
+          주소는 postMessage로도 함께 보낸다(화면 쪽에서 받아 location.replace). */
     try {
       const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      await Promise.all(list.map((c) => {
-        const url = c.url || '';
+      await Promise.all(list.map(async (c) => {
         let q = '', h = '';
-        try { const u = new URL(url); q = u.search || ''; h = u.hash || ''; } catch (_) {}
-        return c.navigate(NEW_URL + q + h).catch(() => {});
+        try { const u = new URL(c.url); q = u.search || ''; h = u.hash || ''; } catch (_) {}
+        const target = NEW_URL + q + h;
+        try { c.postMessage({ type: 'ml-moved', url: target }); } catch (_) {}
+        try { await c.navigate(target); } catch (_) {}   // 같은 출처일 때만 성공(다른 출처는 무시)
       }));
     } catch (_) {}
     /* 3) 이 서비스워커는 역할이 끝났다 — 등록 해제 */

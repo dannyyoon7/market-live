@@ -79,6 +79,14 @@
         .then(leave, leave);
     }
   } catch (_) {}
+  /* 옛 서비스워커가 새 주소를 알려 주면(ml-moved) 곧바로 이동한다 */
+  try {
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.addEventListener('message', function (e) {
+        if (e && e.data && e.data.type === 'ml-moved' && e.data.url) location.replace(e.data.url);
+      });
+    }
+  } catch (_) {}
   /* 위 경로가 늦거나 막혀도 0.9초 뒤에는 이동한다 */
   setTimeout(leave, 900);
 })();
