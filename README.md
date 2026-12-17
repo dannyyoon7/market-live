@@ -18,6 +18,16 @@
 ![캡처 — 상세 차트(1080px PNG)](screenshots/v423-cap-chart.png)
 ![캡처 공유 모달](screenshots/v423-modal-390x844.png)
 
+## 옛 주소 → 새 주소 자동 이전 (v4.5.3 · 2026-12-17)
+
+![옛 주소 안내 페이지](screenshots/v453-redirect-390x844.png)
+![도착 — https://chartlive.github.io/ (일본어·검색어·해시 유지)](screenshots/v453-redirect-landing-390x844.png)
+
+- `https://dannyyoon7.github.io/market-live/` 는 이제 **앱이 아니라 리다이렉트 페이지만** 둔다. 이전에 이 주소를 열어 둔 사람은 캐시에 남은 옛 앱을 쓰지 않도록 서비스워커가 정리한다
+- **`index.html`** — `<meta http-equiv="refresh" content="0;url=https://chartlive.github.io/">` + 즉시 JS: `navigator.serviceWorker.getRegistrations()` 전부 `unregister()` → `caches` 정리 → `location.replace('https://chartlive.github.io/' + location.search + location.hash)`. 늦어져도 0.9초 뒤 이동하고, 안내 문구·수동 이동 버튼(`새 주소로 이동하기`)도 남긴다. `ServiceWorker`의 `message`(`ml-moved`)를 받으면 곧바로 이동
+- **`sw.js`** — `install`에서 `skipWaiting()`, `activate`에서 `clients.claim()` → `ml-*`·`market*` 캐시 삭제 → 열린 화면마다 새 주소를 `postMessage`(+ `navigate()`는 같은 출처일 때만 성공하므로 보조) → `self.registration.unregister()`. 이후 이 출처는 아무것도 캐시하지 않는다
+- **확인** — 옛 주소 `?lang=ja#fromtest` → `https://chartlive.github.io/?lang=ja#fromtest` 로 이동(도착 페이지 제목 `マーケットライブ · リアルタイム相場`, 버전 `v4.5.3`), pageerror **0건**. 서비스워커는 같은 코드로 로컬 검증: 등록 → 활성화 뒤 `ml-test-v1` 캐시 삭제·`other-cache` 유지·등록 수 **0**(해제)·화면 이동 확인
+
 ## v4.5.1 💡 AI 종합 분석 의견 + 핵심 지표 요약 · 대만 가권(TAIEX) 추가 (2026-12-17)
 
 ![AI 종합 분석 의견 — 엔비디아](screenshots/v451-ai-opinion-390x844.png)
