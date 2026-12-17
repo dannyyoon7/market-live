@@ -1,61 +1,35 @@
-/* 마켓라이브 서비스워커 — 앱 셸 오프라인 캐시
- * 정책: 같은 출처 GET은 네트워크 우선(항상 최신 앱), 실패 시 캐시.
- *       아이콘·매니페스트 등 정적 자원은 캐시 우선.
+/* 마켓라이브 옛 주소 서비스워커 — v4.5.3 주소 이전(https://chartlive.github.io/)
+ * 이 출처에 남아 있는 캐시(ml-*)를 모두 지우고, 서비스워커를 해제한 뒤
+ * 열려 있는 화면을 새 주소로 넘긴다. 앱 코드는 더 이상 캐시하지 않는다.
  */
-const VERSION = 'ml-v4.5.1';
-const SHELL = [
-  './',
-  './index.html',
-  './styles.css',
-  './app.js',
-  './data/calendar.json',
-  './i18n.js',
-  './i18n-data.js',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png',
-];
+const NEW_URL = 'https://chartlive.github.io/';
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()).catch(() => self.skipWaiting())
-  );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil((async () => {
+    /* 1) 이 출처에 남은 앱 캐시 전부 삭제 */
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => (k.indexOf('ml-') === 0 || k.indexOf('market') === 0
+        ? caches.delete(k) : Promise.resolve(false))));
+    } catch (_) {}
+    /* 2) 열려 있는 화면을 새 주소로(검색어·해시 유지) */
+    try {
+      const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      await Promise.all(list.map((c) => {
+        const url = c.url || '';
+        let q = '', h = '';
+        try { const u = new URL(url); q = u.search || ''; h = u.hash || ''; } catch (_) {}
+        return c.navigate(NEW_URL + q + h).catch(() => {});
+      }));
+    } catch (_) {}
+    /* 3) 이 서비스워커는 역할이 끝났다 — 등록 해제 */
+    try { await self.registration.unregister(); } catch (_) {}
+  })());
 });
 
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;      // 외부 시세 API는 건드리지 않음
-
-  const isStatic = /\.(png|jpg|jpeg|svg|webp|ico|woff2?)$/i.test(url.pathname);
-  if (isStatic) {
-    e.respondWith(
-      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match('./icons/icon-192.png')))
-    );
-    return;
-  }
-
-  e.respondWith(
-    fetch(req, { cache: req.mode === 'navigate' ? 'no-cache' : 'default' })
-      .then((res) => {
-        const copy = res.clone();
-        caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
-        return res;
-      })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
-  );
-});
+/* 남은 요청은 캐시 없이 그대로 네트워크로 (이 출처는 곧 리다이렉트 페이지만 남는다) */
+self.addEventListener('fetch', () => {});

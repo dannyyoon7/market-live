@@ -1,402 +1,87 @@
 <!doctype html>
-<html lang="ko" data-theme="dark" data-colors="kr">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
-<meta name="theme-color" content="#0a0e16" id="metaTheme" />
-<meta name="color-scheme" content="dark light" />
-<title>마켓라이브 · 실시간 시세</title>
-<meta name="description" content="코스피·코스닥·S&P500·나스닥부터 선물 33종·환율·금·은·비트코인까지 한 화면에. 1분~240분 분봉과 일·주·월·년봉, 거래량·이동평균·볼린저밴드·RSI·MACD, 가로 전체화면 차트, 실시간 경제 뉴스, 공포탐욕 지수·경제 일정·내 포트폴리오까지 무료로." />
-
-<!-- PWA / 홈 화면 추가 -->
-<link rel="manifest" href="manifest.webmanifest" />
-<meta name="application-name" content="마켓라이브" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="마켓라이브" />
-<meta name="format-detection" content="telephone=no" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
-<script>
-/* v4.4.0 · 홈 화면 추가(PWA) — v4.5.0 에서도 그대로
-   beforeinstallprompt 는 app.js 가 실행되기 전에 올 수도 있어 여기서 먼저 잡아 둔다.
-   (이벤트는 한 번만 오고, 놓치면 설치 창을 다시 띄울 수 없다) */
-window.__bip = null;
-window.addEventListener('beforeinstallprompt', function (e) {
-  e.preventDefault();
-  window.__bip = e;
-  try { window.dispatchEvent(new Event('ml:bip')); } catch (_) {}
-});
-window.addEventListener('appinstalled', function () {
-  window.__bip = null;
-  try { window.dispatchEvent(new Event('ml:installed')); } catch (_) {}
-});
-</script>
-
-<!-- 공유 미리보기 -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="마켓라이브 · 실시간 시세" />
-<meta property="og:description" content="국장·미장·선물·환율·원자재·코인·금리 한 화면에. 분봉부터 년봉까지 실제 차트와 보조지표, 공포탐욕·경제일정·포트폴리오까지." />
-<meta property="og:image" content="icons/icon-512.png" />
-<meta name="twitter:card" content="summary" />
-
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="styles.css?v=4.5.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0a0e16" />
+<title>마켓라이브 · 주소가 이전되었습니다</title>
+<link rel="canonical" href="https://chartlive.github.io/" />
+<!-- v4.5.3 · 주소 이전: 이 페이지는 새 주소로 곧바로 넘긴다 -->
+<meta http-equiv="refresh" content="0;url=https://chartlive.github.io/" />
+<style>
+  :root{ color-scheme:dark; }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+    background:radial-gradient(120% 90% at 50% 0%, #14224a 0%, #0a0e16 55%, #070a10 100%);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif;
+    color:#eef2f9; -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:100%; max-width:420px; padding:26px 22px 22px; border-radius:18px;
+    background:rgba(17,24,35,.86); border:1px solid rgba(79,124,255,.32);
+    box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  .brand{ display:flex; align-items:center; gap:9px; font-size:14px; font-weight:800; letter-spacing:-.3px; color:#b9c6e6; }
+  .logo{
+    width:26px; height:26px; border-radius:9px; display:grid; place-items:center;
+    background:linear-gradient(140deg,#2547c9,#4f7cff); color:#fff; font-size:14px;
+  }
+  h1{ margin:16px 0 0; font-size:20px; font-weight:850; letter-spacing:-.6px; line-height:1.35; }
+  p{ margin:10px 0 0; font-size:13px; line-height:1.65; color:#98a3b6; }
+  .url{ margin-top:12px; padding:11px 12px; border-radius:11px; background:#0d121b; border:1px solid #1f2937;
+    font-size:13px; font-weight:800; color:#9db6ff; word-break:break-all; }
+  .url span{ display:block; font-size:10.5px; font-weight:700; color:#66717f; margin-bottom:4px; letter-spacing:.2px; }
+  a.go{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    margin-top:16px; height:46px; border-radius:12px; text-decoration:none;
+    background:linear-gradient(120deg,#2547c9,#4f7cff); color:#fff; font-size:14px; font-weight:850;
+  }
+  a.go:active{ transform:scale(.99); }
+  .en{ margin-top:14px; padding-top:12px; border-top:1px solid #1f2937; font-size:11.5px; line-height:1.6; color:#66717f; }
+</style>
 </head>
 <body>
+  <main class="card" role="main">
+    <div class="brand"><span class="logo" aria-hidden="true">📈</span> 마켓라이브 · MarketLive</div>
+    <h1>주소가 이전되었습니다</h1>
+    <p>마켓라이브는 새 주소로 옮겨 갔어요. 잠시 뒤 자동으로 이동합니다.</p>
+    <div class="url"><span>새 주소 · NEW ADDRESS</span>https://chartlive.github.io/</div>
+    <a class="go" id="go" href="https://chartlive.github.io/">새 주소로 이동하기 →</a>
+    <p class="en">MarketLive has moved. You will be redirected automatically in a moment.<br>If nothing happens, tap the button above.</p>
+  </main>
 
-<!-- ───────── 헤더 ───────── -->
-<header class="hdr" id="hdr">
-  <div class="hdr-in">
-    <div class="hdr-row">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3.5 16.5l4.5-5.5 3.8 3 5.2-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 6.5H19V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <h1 class="brand-name">마켓라이브</h1>
-        <span class="live" id="liveChip"><i></i>LIVE</span>
-      </div>
-      <div class="hdr-tools">
-        <div class="langwrap">
-          <button class="langbtn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="언어 변경">
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 12h16.8M12 3.6c2.3 2.4 3.5 5.2 3.5 8.4s-1.2 6-3.5 8.4c-2.3-2.4-3.5-5.2-3.5-8.4S9.7 6 12 3.6z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-            <b id="langBtnLabel">KO</b>
-          </button>
-          <div class="langmenu" id="langMenu" hidden role="menu" aria-label="언어">
-            <button type="button" role="menuitemradio" data-lang="ko" data-i18n-skip aria-pressed="true">한국어</button>
-            <button type="button" role="menuitemradio" data-lang="en" data-i18n-skip aria-pressed="false">English</button>
-            <button type="button" role="menuitemradio" data-lang="zh" data-i18n-skip aria-pressed="false">中文</button>
-            <button type="button" role="menuitemradio" data-lang="ja" data-i18n-skip aria-pressed="false">日本語</button>
-          </div>
-        </div>
-        <span class="clock"><b id="clock">--:--:--</b><em>KST</em></span>
-        <button class="icon-btn" id="searchBtn" type="button" aria-label="종목 검색">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-        <button class="icon-btn" id="capBtn" type="button" data-cap="main" aria-label="시세 캡처해서 공유" title="시세 캡처해서 공유">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4.2 8.6h2.7l1.2-1.9h7.8l1.2 1.9h2.7A1.4 1.4 0 0121.2 10v7.6a1.4 1.4 0 01-1.4 1.4H4.2a1.4 1.4 0 01-1.4-1.4V10a1.4 1.4 0 011.4-1.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.3" r="2.9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-        </button>
-        <button class="icon-btn" id="refreshBtn" type="button" aria-label="지금 새로고침">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 11a8 8 0 10-2.4 5.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4.5v6.5h-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-    </div>
+<script>
+/* v4.5.3 · 옛 주소 리다이렉트
+   ─ 이 출처(dannyyoon7.github.io/market-live)의 서비스워커를 모두 해제하고,
+     지금 열린 화면의 검색어·해시를 살려 새 주소로 넘긴다. */
+(function () {
+  'use strict';
+  var NEW = 'https://chartlive.github.io/';
+  function target() { return NEW + (location.search || '') + (location.hash || ''); }
+  var a = document.getElementById('go');
+  if (a) a.setAttribute('href', target());
 
-    <nav class="tabs" id="tabs" aria-label="카테고리"></nav>
-
-    <div class="statusbar" id="statusBar">
-      <span class="sdot" id="statusDot"></span>
-      <span class="stx" id="statusText">시세를 불러오는 중…</span>
-      <span class="scd" id="countdown"></span>
-    </div>
-  </div>
-</header>
-
-<!-- ───────── 본문 ───────── -->
-<main id="main">
-
-  <!-- 시장 / 관심목록 -->
-  <section class="view" id="view-market">
-    <div class="notice" id="notice" hidden></div>
-    <div class="installbar" id="installBar" hidden>
-      <span class="ib-ico" aria-hidden="true">📲</span>
-      <span class="ib-tx">앱으로 설치하면 더 편하게 볼 수 있어요</span>
-      <button class="ib-btn" id="installBarBtn" type="button">앱 설치</button>
-      <button class="ib-x" id="installBarX" type="button" aria-label="닫기">✕</button>
-    </div>
-    <div class="listbar" id="listBar">
-      <span class="orderhint" id="orderHint" hidden>↑ ↓ 로 옮기면 바로 저장돼요</span>
-      <button class="ghost tiny" id="orderReset" type="button" hidden>기본값 초기화</button>
-      <button class="ordertoggle" id="orderToggle" type="button" aria-pressed="false">⇅ <b>순서 편집</b></button>
-    </div>
-    <div class="list" id="list" aria-live="off"></div>
-  </section>
-
-  <!-- 검색 -->
-  <section class="view" id="view-search" hidden>
-    <div class="searchwrap">
-      <div class="searchbox">
-        <svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="searchInput" type="search" placeholder="종목명 · 티커 · 코드 (예: 엔비디아, 005930)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
-        <button class="clearbtn" id="clearSearch" type="button" aria-label="지우기" hidden>
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="searchbody" id="searchBody"></div>
-  </section>
-
-  <!-- 실시간 경제 뉴스 -->
-  <section class="view" id="view-news" hidden>
-    <div class="news-head">
-      <div class="news-title">실시간 뉴스 <span class="news-live"><i></i>LIVE</span></div>
-      <button class="ghost news-refresh" id="newsRefresh" type="button" aria-label="뉴스 새로고침">↻ 새로고침</button>
-    </div>
-    <div class="news-status" id="newsStatus"></div>
-    <div class="news-chips" id="newsChips" role="group" aria-label="뉴스 분류"></div>
-    <div class="news-list" id="newsList"></div>
-    <p class="news-foot" id="newsFoot"></p>
-  </section>
-
-  <!-- 📅 증시 캘린더 (v4.5.0) -->
-  <section class="view" id="view-calendar" hidden>
-    <div class="calv-head">
-      <div class="calv-t">📅 <b>증시 캘린더</b></div>
-      <button class="ghost calv-refresh" id="calRefresh" type="button" aria-label="일정 새로고침">↻ <span>새로고침</span></button>
-    </div>
-    <div class="calv-chips" id="calChips" role="group" aria-label="일정 필터">
-      <button type="button" data-calf="all" class="on" aria-pressed="true">전체</button>
-      <button type="button" data-calf="high" aria-pressed="false">🔥 중요</button>
-      <button type="button" data-calf="us" aria-pressed="false">🇺🇸 미국</button>
-      <button type="button" data-calf="kr" aria-pressed="false">🇰🇷 한국</button>
-      <button type="button" data-calf="etc" aria-pressed="false">🇯🇵·🇪🇺 기타</button>
-    </div>
-    <div class="calv-sum" id="calSum"></div>
-    <div class="calv-body" id="calBody"></div>
-    <p class="calv-foot" id="calFoot"></p>
-  </section>
-
-  <!-- 도구 / 설정 -->
-  <section class="view" id="view-tools" hidden>
-    <div class="tools">
-      <section class="card langcard">
-        <h2 class="card-h">언어</h2>
-        <div class="langchips" id="langChips" role="group" aria-label="언어">
-          <button type="button" data-lang="ko" data-i18n-skip aria-pressed="true">한국어</button>
-          <button type="button" data-lang="en" data-i18n-skip aria-pressed="false">English</button>
-          <button type="button" data-lang="zh" data-i18n-skip aria-pressed="false">中文</button>
-          <button type="button" data-lang="ja" data-i18n-skip aria-pressed="false">日本語</button>
-        </div>
-        <p class="hint">화면 언어를 바꾸면 시세·차트·뉴스·도구 화면이 그 언어로 바뀌어요.</p>
-      </section>
-
-      <section class="card">
-        <h2 class="card-h">탭 순서</h2>
-        <div class="catorder" id="catOrder"></div>
-        <button class="ghost wide" id="catOrderReset" type="button">기본값 초기화</button>
-        <p class="hint">바꾼 순서는 위쪽 탭 바와 좌우 스와이프에 바로 반영되고, 이 기기에 저장돼요. 시장 화면의 ⇅ 순서 편집에서도 같은 순서를 바꿀 수 있어요.</p>
-      </section>
-
-      <button class="sharecard" id="copyBtn" type="button">
-        <span class="sc-ico" aria-hidden="true">📋</span>
-        <span class="sc-tx"><b>단톡방 공유 문구 복사</b><small>지금 시세를 깔끔한 브리핑으로</small></span>
-        <span class="sc-go" aria-hidden="true">›</span>
-      </button>
-
-      <section class="card">
-        <h2 class="card-h">시장 심리</h2>
-        <div class="sg">
-          <div class="sg-item" id="fngBox"></div>
-          <div class="sg-item" id="vixBox"></div>
-        </div>
-        <p class="hint">크립토 공포·탐욕은 alternative.me, VIX는 CBOE 실시간 시세 기준이에요.</p>
-      </section>
-
-      <section class="card">
-        <h2 class="card-h">주요 경제 일정</h2>
-        <div class="cal" id="calList"></div>
-        <button class="primary wide" id="calOpen" type="button">📅 캘린더 전체 보기</button>
-        <p class="hint">발표 시각은 모두 한국시간(KST)이에요. 증시 캘린더에서 중요도·국가별로 골라 볼 수 있어요.</p>
-      </section>
-
-      <section class="card">
-        <h2 class="card-h">내 포트폴리오</h2>
-        <div class="pf-sum" id="pfSum"></div>
-        <div class="pf-list" id="pfList"></div>
-        <button class="addbtn" id="pfAdd" type="button">＋ 종목 추가</button>
-        <div class="pf-picker" id="pfPicker" hidden>
-          <input id="pfSearch" type="search" placeholder="종목명·티커로 찾기" autocomplete="off" />
-          <div class="pf-results" id="pfResults"></div>
-        </div>
-        <div class="pf-form" id="pfForm" hidden>
-          <div class="pf-f-name" id="pfFName"></div>
-          <div class="pf-fields">
-            <label>수량<input id="pfQty" type="number" inputmode="decimal" step="any" min="0" placeholder="0" /></label>
-            <label>평단가<input id="pfAvg" type="number" inputmode="decimal" step="any" min="0" placeholder="0" /></label>
-          </div>
-          <div class="pf-f-acts">
-            <button class="primary" id="pfSave" type="button">추가</button>
-            <button class="ghost" id="pfCancel" type="button">취소</button>
-          </div>
-        </div>
-        <div class="pf-calc" id="pfCalc">
-          <div class="pf-calc-h">물타기 계산기</div>
-          <div class="pf-fields">
-            <label>보유수량<input id="wdQty" type="number" inputmode="decimal" step="any" min="0" placeholder="0" /></label>
-            <label>평단가<input id="wdAvg" type="number" inputmode="decimal" step="any" min="0" placeholder="0" /></label>
-            <label>추가수량<input id="wdAddQty" type="number" inputmode="decimal" step="any" min="0" placeholder="0" /></label>
-            <label>추가가격<input id="wdAddPrice" type="number" inputmode="decimal" step="any" min="0" placeholder="0" /></label>
-          </div>
-          <div class="pf-calc-out" id="wdOut"></div>
-        </div>
-        <p class="hint">평단가는 종목의 표시 통화(원·달러) 그대로 넣으면 돼요. 모든 입력값은 이 기기에만 저장됩니다.</p>
-      </section>
-
-      <section class="card muted-card">
-        <h2 class="card-h">안내</h2>
-        <button class="linkrow" id="privacyBtn" type="button">개인정보처리방침 <span aria-hidden="true">›</span></button>
-        <button class="linkrow" id="disclaimerBtn" type="button">투자 유의 · 면책 안내 <span aria-hidden="true">›</span></button>
-        <p class="fine">관심종목·포트폴리오는 사용자 기기(localStorage)에만 저장되고 외부 서버로 수집·전송하지 않아요.</p>
-      </section>
-
-      <section class="card">
-        <h2 class="card-h">표시 설정</h2>
-        <div class="opt">
-          <div class="opt-lb"><b>등락 색상</b><small>상승·하락 색을 바꿔요</small></div>
-          <div class="seg" data-seg="colors">
-            <button type="button" data-val="kr">한국식 <em>▲빨강</em></button>
-            <button type="button" data-val="global">글로벌 <em>▲초록</em></button>
-          </div>
-        </div>
-        <p class="hint">한국·중국·일본은 상승이 빨강, 영미권은 상승이 초록이에요. 취향에 맞게 바꿔 쓰세요.</p>
-        <div class="opt">
-          <div class="opt-lb"><b>화면 테마</b><small>다크·라이트</small></div>
-          <div class="seg" data-seg="theme">
-            <button type="button" data-val="dark">다크</button>
-            <button type="button" data-val="light">라이트</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2 class="card-h">자동 갱신</h2>
-        <div class="opts-grid" id="refreshOpts">
-          <button type="button" data-val="3000">3초</button>
-          <button type="button" data-val="5000">5초</button>
-          <button type="button" data-val="10000">10초</button>
-          <button type="button" data-val="0">수동</button>
-        </div>
-        <p class="hint" id="refreshHint">해외·선물·환율은 약 2초 실시간, 코인은 WebSocket 실시간으로 갱신돼요. 국내 주식·지수는 10초 간격이에요.</p>
-      </section>
-
-      <section class="card">
-        <h2 class="card-h">관심종목</h2>
-        <div class="rowbtn">
-          <span>내 관심종목 <b id="watchCount">0</b>개</span>
-          <button class="ghost" id="resetWatch" type="button">기본값으로</button>
-        </div>
-      </section>
-
-      <section class="card" id="installCard">
-        <h2 class="card-h">앱으로 설치</h2>
-        <p class="body-tx">안드로이드는 앱으로 설치되어 앱 목록에, 아이폰은 홈 화면에 추가돼요.</p>
-        <button class="installbtn" id="installBtn" type="button">📲 앱 설치</button>
-        <div class="install">
-          <div><b>안드로이드 (크롬)</b><span>오른쪽 위 ⋮ → <b>홈 화면에 추가</b></span></div>
-          <div><b>아이폰 (사파리)</b><span>아래 <b>공유(□↑)</b> → <b>홈 화면에 추가</b></span></div>
-        </div>
-      </section>
-
-      <section class="card muted-card">
-        <h2 class="card-h">데이터 출처</h2>
-        <ul class="srclist">
-          <li><b>국내 주식·지수</b> 네이버 금융 (한국거래소 기준)</li>
-          <li><b>해외 지수·선물·환율·금리·미국 주식</b> CNBC Quote · 2초 폴링</li>
-          <li><b>코인 원화</b> 업비트 WebSocket 실시간 · 빗썸 폴백</li>
-          <li><b>코인 달러</b> 코인베이스</li>
-          <li><b>금·은 현물</b> CNBC 현물(XAU/USD·XAG/USD) 가격·등락·차트 (폴백 gold-api)</li>
-          <li><b>차트 OHLC 캔들</b> 업비트·빗썸·네이버·CNBC bars·Yahoo</li>
-          <li><b>시장 심리·경제 일정</b> alternative.me · CBOE · 연준·BLS·한국은행</li>
-          <li><b>실시간 경제 뉴스</b> 연합뉴스 마켓+·경제, CNBC Finance·Economy, Cointelegraph RSS</li>
-        </ul>
-        <p class="fine">시세는 참고용이에요. 투자 판단과 책임은 본인에게 있습니다.<br />화면을 벗어나면 자동 갱신을 잠시 멈춰요.</p>
-        <p class="fine dim" id="verLine">v4.5.1</p>
-      </section>
-    </div>
-  </section>
-</main>
-
-<!-- ───────── 하단 네비게이션 ───────── -->
-<nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
-  <button type="button" data-nav="market" class="on">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 18h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="5.5" y="10" width="3.2" height="5" rx="1.1" fill="currentColor"/><rect x="10.4" y="6.5" width="3.2" height="8.5" rx="1.1" fill="currentColor"/><rect x="15.3" y="12" width="3.2" height="3" rx="1.1" fill="currentColor"/></svg>
-    <span>시장</span>
-  </button>
-  <button type="button" data-nav="watch">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4.6l2.3 4.7 5.2.75-3.75 3.65.9 5.15L12 16.4l-4.65 2.45.9-5.15L4.5 10.05l5.2-.75z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
-    <span>관심목록</span>
-  </button>
-  <button type="button" data-nav="calendar">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.8" y="5.4" width="16.4" height="15" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.8 9.6h16.4M8 3.4v3.6M16 3.4v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M7.4 13h2M11 13h2M14.6 13h2M7.4 16.6h2M11 16.6h2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-    <span>캘린더</span>
-  </button>
-  <button type="button" data-nav="news">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="5" width="13" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17 8h2.2a.8.8 0 01.8.8V17a2 2 0 01-2 2H6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.5 9h6M7.5 12h6M7.5 15h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-    <span>뉴스</span>
-  </button>
-  <button type="button" data-nav="tools">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M19.4 15a1.7 1.7 0 00.33 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.33 1.7 1.7 0 00-1.03 1.56V21a2 2 0 11-4 0v-.1A1.7 1.7 0 006.8 19.3a1.7 1.7 0 00-1.87.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.7 1.7 0 002.4 15a1.7 1.7 0 00-1.56-1.03H.8a2 2 0 110-4h.1A1.7 1.7 0 002.4 8.9a1.7 1.7 0 00-.33-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06A1.7 1.7 0 006.8 4.5h.1a1.7 1.7 0 001.03-1.56V2.8a2 2 0 114 0v.1a1.7 1.7 0 001.03 1.56 1.7 1.7 0 001.87-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.33 1.87v.1a1.7 1.7 0 001.56 1.03h.1a2 2 0 110 4h-.1a1.7 1.7 0 00-1.56 1.03z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-    <span>도구</span>
-  </button>
-</nav>
-
-<!-- ───────── 종목 상세 시트 ───────── -->
-<div class="backdrop" id="backdrop" hidden></div>
-<section class="sheet" id="sheet" hidden aria-modal="true" role="dialog" aria-label="종목 상세">
-  <div class="grab" id="grab"><span></span></div>
-  <div class="sheet-scroll" id="sheetScroll"></div>
-</section>
-
-<!-- ───────── 차트 전체화면 (v4.2.1 · 세로 확대 / 가로 회전) ───────── -->
-<div class="land-ov" id="landOv" hidden aria-modal="true" role="dialog" aria-label="전체화면 차트">
-  <div class="land-rot" id="landRot" hidden>
-    <button class="land-close" id="landClose" type="button" aria-label="전체화면 닫기">✕</button>
-    <div class="fs-head" id="fsHeadRot"></div>
-  </div>
-  <div class="land-port" id="landPort" hidden>
-    <button class="land-close" id="portClose" type="button" aria-label="전체화면 닫기">✕</button>
-    <div class="fs-head" id="fsHeadPort"></div>
-  </div>
-</div>
-
-<!-- ───────── 공유 문구 모달 ───────── -->
-<div class="backdrop" id="modalBack" hidden></div>
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <h2 id="modalTitle">공유 문구</h2>
-  <p class="hint">아래 글을 길게 눌러 <b>전체 선택 → 복사</b> 한 뒤 단톡방에 붙여넣으세요.</p>
-  <textarea id="modalText" readonly rows="12"></textarea>
-  <div class="modal-actions">
-    <button class="primary" id="modalCopy" type="button">복사</button>
-    <button class="ghost" id="modalClose" type="button">닫기</button>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<!-- ───────── 약관·정책 모달 ───────── -->
-<div class="backdrop" id="docBack" hidden></div>
-<div class="modal docmodal" id="docModal" hidden role="dialog" aria-modal="true" aria-labelledby="docTitle">
-  <h2 id="docTitle">안내</h2>
-  <div class="docbody" id="docBody"></div>
-  <div class="modal-actions">
-    <button class="primary" id="docClose" type="button">확인</button>
-  </div>
-</div>
-
-<!-- ───────── 캡처 이미지 공유 모달 (v4.2.3) ───────── -->
-<div class="backdrop" id="capBack" hidden></div>
-<div class="modal capmodal" id="capModal" hidden role="dialog" aria-modal="true" aria-labelledby="capTitle">
-  <div class="cap-top">
-    <h2 id="capTitle">이미지 공유</h2>
-    <button class="cap-x" id="capClose" type="button" aria-label="닫기">✕</button>
-  </div>
-  <div class="cap-prev"><img id="capImg" alt="공유할 시세 이미지 미리보기" /></div>
-  <p class="cap-meta" id="capMeta"></p>
-  <p class="cap-hint" id="capHint">공유하기를 누르면 카카오톡을 바로 고를 수 있어요.</p>
-  <div class="cap-acts">
-    <button class="primary" id="capShare" type="button">공유하기</button>
-    <div class="cap-row">
-      <button class="ghost" id="capCopy" type="button">이미지 복사</button>
-      <button class="ghost" id="capSave" type="button">이미지 저장</button>
-    </div>
-  </div>
-</div>
-
-<script src="i18n-data.js?v=4.5.1"></script>
-<script src="i18n.js?v=4.5.1"></script>
-<script src="app.js?v=4.5.1"></script>
+  var done = false;
+  function leave() {
+    if (done) return;
+    done = true;
+    location.replace(target());
+  }
+  /* 서비스워커가 응답을 가로채지 못하도록 먼저 등록을 모두 해제한다(실패해도 이동은 한다) */
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        return Promise.all(regs.map(function (r) { return r.unregister().catch(function () {}); }));
+      }).then(function () { try { return caches.keys(); } catch (_) { return []; } })
+        .then(function (keys) { return Promise.all(keys.map(function (k) { return caches.delete(k).catch(function () {}); })); })
+        .then(leave, leave);
+    }
+  } catch (_) {}
+  /* 위 경로가 늦거나 막혀도 0.9초 뒤에는 이동한다 */
+  setTimeout(leave, 900);
+})();
+</script>
 </body>
 </html>
